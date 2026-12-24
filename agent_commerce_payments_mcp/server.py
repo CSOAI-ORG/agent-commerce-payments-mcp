@@ -3,7 +3,7 @@
 Agent Commerce & Payments MCP Server — UCP/AP2 style agent-to-agent payments."""
 
 import sys, os
-from auth_middleware import check_access
+from .auth_middleware import check_access
 
 import json, uuid, time, hashlib
 from datetime import datetime, timezone
