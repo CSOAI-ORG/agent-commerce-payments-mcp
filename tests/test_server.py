@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
 import sys
+import os as _os
+sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
 import os
 import json
 import pytest
@@ -10,7 +12,7 @@ if os.path.isdir(_shared_auth):
     sys.path.insert(0, _shared_auth)
 
 
-import server
+from agent_commerce_payments_mcp import server
 
 # Bypass shared auth rate limiting for tests
 server.check_access = lambda api_key="": (True, "test", "pro")
@@ -21,12 +23,12 @@ def test_server_module_imports():
 
 
 def test_mcp_object_exists():
-    import server
+    from agent_commerce_payments_mcp import server
     assert hasattr(server, "mcp")
 
 
 def test_tools_registered():
-    import server
+    from agent_commerce_payments_mcp import server
     expected = [
         "create_invoice",
         "process_payment",
@@ -40,13 +42,13 @@ def test_tools_registered():
 
 
 def test_main_function():
-    import server
+    from agent_commerce_payments_mcp import server
     assert hasattr(server, "main")
     assert callable(server.main)
 
 
 def test_create_invoice():
-    import server
+    from agent_commerce_payments_mcp import server
     result = server.create_invoice(
         from_agent="agent-alpha",
         to_agent="agent-beta",
@@ -64,7 +66,7 @@ def test_create_invoice():
 
 
 def test_create_invoice_with_line_items():
-    import server
+    from agent_commerce_payments_mcp import server
     result = server.create_invoice(
         from_agent="a",
         to_agent="b",
@@ -79,7 +81,7 @@ def test_create_invoice_with_line_items():
 
 
 def test_create_invoice_invalid_currency():
-    import server
+    from agent_commerce_payments_mcp import server
     result = server.create_invoice(
         from_agent="a",
         to_agent="b",
@@ -91,7 +93,7 @@ def test_create_invoice_invalid_currency():
 
 
 def test_create_invoice_negative_amount():
-    import server
+    from agent_commerce_payments_mcp import server
     result = server.create_invoice(
         from_agent="a",
         to_agent="b",
@@ -102,7 +104,7 @@ def test_create_invoice_negative_amount():
 
 
 def test_process_payment_not_found():
-    import server
+    from agent_commerce_payments_mcp import server
     result = server.process_payment(invoice_id="INV-NONEXISTENT")
     assert isinstance(result, dict)
     assert "error" in result
@@ -110,7 +112,7 @@ def test_process_payment_not_found():
 
 
 def test_create_invoice_then_process_payment():
-    import server
+    from agent_commerce_payments_mcp import server
     inv = server.create_invoice(
         from_agent="agent-pay",
         to_agent="agent-collect",
@@ -124,7 +126,7 @@ def test_create_invoice_then_process_payment():
 
 
 def test_escrow_funds():
-    import server
+    from agent_commerce_payments_mcp import server
     result = server.escrow_funds(
         agent_a="agent-alpha",
         agent_b="agent-beta",
@@ -138,7 +140,7 @@ def test_escrow_funds():
 
 
 def test_release_escrow_not_found():
-    import server
+    from agent_commerce_payments_mcp import server
     result = server.release_escrow(
         escrow_id="ESC-NONEXISTENT",
         to_agent="agent-alpha",
@@ -148,7 +150,7 @@ def test_release_escrow_not_found():
 
 
 def test_escrow_full_flow():
-    import server
+    from agent_commerce_payments_mcp import server
     escrow = server.escrow_funds(
         agent_a="alice",
         agent_b="bob",
@@ -166,7 +168,7 @@ def test_escrow_full_flow():
 
 
 def test_payment_history():
-    import server
+    from agent_commerce_payments_mcp import server
     result = server.payment_history(agent_id="agent-alpha")
     assert isinstance(result, dict)
     assert "agent_id" in result
