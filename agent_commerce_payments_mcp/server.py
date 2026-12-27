@@ -121,7 +121,7 @@ _METER_URL = "https://proofof.ai/verify"
 def create_invoice(from_agent: str, to_agent: str, amount: float,
                     currency: str = "GBP", description: str = "",
                     line_items: list = None, due_days: int = 30,
-                    api_key: str = "") -> str:
+                    api_key: str = "") -> dict:
     """Create a detailed invoice with line items, tax calculation, fees, and payment terms.
 
     Behavior:
@@ -210,7 +210,7 @@ def create_invoice(from_agent: str, to_agent: str, amount: float,
 
 @mcp.tool()
 def process_payment(invoice_id: str, payment_method: str = "agent_balance",
-                     api_key: str = "") -> str:
+                     api_key: str = "") -> dict:
     """Process payment for an invoice with fraud checks, fee calculation, and settlement.
 
     Behavior:
@@ -294,7 +294,7 @@ def process_payment(invoice_id: str, payment_method: str = "agent_balance",
 
 @mcp.tool()
 def escrow_funds(agent_a: str, agent_b: str, amount: float, currency: str = "GBP",
-                  condition: str = "", expiry_hours: int = 72, api_key: str = "") -> str:
+                  condition: str = "", expiry_hours: int = 72, api_key: str = "") -> dict:
     """Place funds in escrow between two agents with conditions and expiry.
 
     Behavior:
@@ -379,7 +379,7 @@ def escrow_funds(agent_a: str, agent_b: str, amount: float, currency: str = "GBP
 
 @mcp.tool()
 def release_escrow(escrow_id: str, to_agent: str, release_reason: str = "",
-                    api_key: str = "") -> str:
+                    api_key: str = "") -> dict:
     """Release escrowed funds to the designated agent after condition verification.
 
     Behavior:
@@ -460,7 +460,7 @@ def release_escrow(escrow_id: str, to_agent: str, release_reason: str = "",
 
 @mcp.tool()
 def payment_history(agent_id: str, status_filter: str = "", limit: int = 50,
-                     api_key: str = "") -> str:
+                     api_key: str = "") -> dict:
     """Get payment history for an agent with filtering, totals, and transaction summary.
 
     Behavior:
